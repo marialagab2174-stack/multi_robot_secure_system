@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<policy>
+  <enclaves>
+    <enclave name="/robot_fleet">
+      <profiles>
+        <profile ns="/" node="fleet_commander">
+          <topics publish="ALLOW" subscribe="ALLOW"/>
+        </profile>
+      </profiles>
+    </enclave>
+  </enclaves>
+</policy>

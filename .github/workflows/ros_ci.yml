@@ -1,0 +1,15 @@
+name: ROS2 Jazzy CI
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup ROS2
+        uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: jazzy
+      - name: Build and Test
+        run: |
+          colcon build --packages-select multi_robot_secure_system
+          colcon test --packages-select multi_robot_secure_system
