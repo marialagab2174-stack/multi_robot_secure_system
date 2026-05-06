@@ -1,0 +1,11 @@
+{
+  connect: { endpoints: ["tcp/cloud-server:7447"] },
+  router: { id: "fleet-router-maria" },
+  plugins: {
+    ros2_dds: {
+      allow: {
+        topics: ["/robot1/heartbeat", "/robot2/heartbeat", "/robot3/heartbeat", "/fleet_commands"]
+      }
+    }
+  }
+}

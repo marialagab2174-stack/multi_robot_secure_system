@@ -1,16 +1,16 @@
 # 🔒 Multi-Robot Secure System (Fleet Management)
 
-## 📋 Spécifications
-- **Multi-Robot** : 3 robots (/robot1, /robot2, /robot3) synchronisés.
-- **Sécurité** : Intégration **SROS2** pour le chiffrement des topics.
-- **Zenoh** : Bridge pour communication inter-réseaux (Cloud/Edge).
-- **Monitoring** : Dashboard Flask et pipeline CI/CD GitHub Actions.
+## 📋 Nouveautés :
+- **Zenoh Bridge** : Configuration JSON5 pour le cloud.
+- **Fleet Commander** : Logique de supervision centralisée.
+- **SROS2** : Politiques de sécurité pour 3 enclaves.
 
 ## 🚀 Deployment
 ```bash
-# Build Docker image
-docker build -t fleet_system -f docker/Dockerfile .
+# Build
+colcon build --packages-select multi_robot_secure_system
+source install/setup.bash
 
-# Launch secure fleet
+# Lancement de la flotte
 ros2 launch multi_robot_secure_system fleet_launch.py
 ```
