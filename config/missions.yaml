@@ -1,0 +1,4 @@
+fleet_goals:
+  robot1: {task: "Patrol Zone A", priority: 1, position: [2.0, 5.0]}
+  robot2: {task: "Warehouse Check", priority: 2, position: [-1.0, 3.0]}
+  robot3: {task: "Emergency Support", priority: 0, position: [0.0, 0.0]}

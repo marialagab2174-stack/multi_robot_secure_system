@@ -1,0 +1,24 @@
+version: '3.8'
+services:
+  robot1:
+    image: fleet_system
+    container_name: robot1
+    environment:
+      - ROS_DOMAIN_ID=42
+      - ROS_SECURITY_ENABLE=true
+      - ROS_SECURITY_STRATEGY=Mandatory
+    command: ros2 run multi_robot_secure_system health_monitor --ros-args -r __ns:=/robot1
+
+  robot2:
+    image: fleet_system
+    container_name: robot2
+    environment:
+      - ROS_DOMAIN_ID=42
+      - ROS_SECURITY_ENABLE=true
+    command: ros2 run multi_robot_secure_system health_monitor --ros-args -r __ns:=/robot2
+
+  dashboard:
+    image: fleet_system
+    ports:
+      - "5000:5000"
+    command: python3 /ros2_ws/src/multi_robot_secure_system/dashboard/app.py
